@@ -151,6 +151,12 @@ img{max-width:100%}
 .media-title{font-size:12pt!important;color:#111;margin-top:4pt}
 .media-desc{font-size:8.5pt!important;color:#333!important}
 .media-link{color:#111!important;font-size:7.5pt!important;padding-top:6pt!important}
+.media-alt{font-size:7pt!important;color:#333!important;margin-top:4pt!important}
+.media-alt a{color:#1F4E79!important}
+.media-foot{gap:12pt!important;margin-top:10pt!important;break-inside:avoid}
+.media-channels{gap:6pt!important}
+.media-channel{padding:8pt!important;border-color:#bbb!important}
+.media-go{color:#1F4E79!important}
 .media-slot{border-color:#bbb!important;padding:8pt!important}
 .media-slot h4{font-size:9.5pt;color:#111}
 .media-slot p{color:#444!important;font-size:8pt}
