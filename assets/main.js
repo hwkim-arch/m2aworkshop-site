@@ -214,9 +214,6 @@
   var gridEl = document.getElementById('worksGrid');
   var railGridEl = document.getElementById('railGrid');
   var cards = gridEl ? Array.prototype.slice.call(gridEl.querySelectorAll('.work-card')) : [];
-  var heroNodes = Array.prototype.slice.call(document.querySelectorAll('.hp-node'));
-  var heroStageName = document.getElementById('heroStageName');
-  var heroStageKick = document.getElementById('heroStageKick');
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var worksCountEl = document.getElementById('worksCount');
   var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.view-btn'));
@@ -311,7 +308,6 @@
     if (md) md.setAttribute('content', UI[L].metaDesc);
 
     paintPipe(state.stage);
-    paintHeroStage(heroStage);
     renderRecord(state.recordTab, true);
     renderIndexRows();
     applyFilter(state.filter, false);
@@ -896,33 +892,6 @@
     });
   });
 
-  /* ---------------------------------------------------------------- HERO 0→9 NODE RAIL (v3.1) */
-
-  var heroStage = 0;
-  function paintHeroStage(i) {
-    var s = PIPE[i];
-    if (!s) return;
-    heroStage = i;
-    heroNodes.forEach(function (b, idx) {
-      var on = idx === i;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    if (heroStageName) heroStageName.textContent = s.num + ' · ' + s[state.lang];
-    if (heroStageKick) heroStageKick.textContent = s.kick;
-  }
-  heroNodes.forEach(function (b, idx) {
-    b.addEventListener('mouseenter', function () { paintHeroStage(idx); });
-    b.addEventListener('focus', function () { paintHeroStage(idx); });
-    b.addEventListener('click', function () {
-      paintHeroStage(idx);
-      var tab = document.getElementById('pipeTab' + idx);
-      if (tab) tab.click();
-      var bim = document.getElementById('bim');
-      if (bim) bim.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    });
-  });
-
   /* ---------------------------------------------------------------- INQUIRY MODAL */
 
   function openInquiry(trigger) {
@@ -1316,13 +1285,30 @@
   var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var ticking = false;
 
+  /* header over hero photo: transparent + white (is-over-hero) until the hero scrolls away,
+     then the opaque light pill (is-scrolled) — scroll class + IntersectionObserver */
+  function syncHeader(y) {
+    if (!headerEl) return;
+    if (typeof y !== 'number') y = window.scrollY || doc.scrollTop || 0;
+    var hh = headerEl.offsetHeight || 76;
+    var over = heroEl ? (heroEl.getBoundingClientRect().bottom > hh + 8) : false;
+    headerEl.classList.toggle('is-over-hero', over);
+    headerEl.classList.toggle('is-scrolled', !over && y > 28);
+  }
+  if (headerEl && heroEl && 'IntersectionObserver' in window) {
+    var headerObs = new IntersectionObserver(function () {
+      syncHeader();
+    }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 });
+    headerObs.observe(heroEl);
+  }
+
   function onScroll() {
     var y = window.scrollY || doc.scrollTop || 0;
     var max = doc.scrollHeight - window.innerHeight;
     var ratio = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
     if (progressEl) progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
 
-    if (headerEl) headerEl.classList.toggle('is-scrolled', y > 28);
+    syncHeader(y);
 
     if (heroImg) {
       if (!reduceMotion && window.innerWidth > 760) {
@@ -1362,8 +1348,8 @@
 
   renderRecord('use', true);
   paintPipe(0);
-  paintHeroStage(0);
   renderIndexRows();
+  syncHeader();
 
   if (initialLang === 'en') setLang('en');
   else applyFilter('all', false);

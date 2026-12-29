@@ -14,7 +14,7 @@ body{font-size:10pt;line-height:1.55;padding-right:0!important}
 .site-header,.progress,.mnav,.drawer-root,.modal-root,.toast,.qj-root,.skip-link,
 .kbd-btn,.view-toggle,.works-index,.ix-float,.footer-actions,.ba,.filter-pills,
 .works-toolbar,.contact-actions,.copy-btn,.work-arrow,.work-cta,.media-play,
-.hero-media,.hero-shade,.hero-top,.hero-bottom,.hero-cta,.grid-guides,.sec-scale,
+.hero-media,.hero-shade,.hero-concept,.hero-cta,.grid-guides,.sec-scale,
 .section::before,.bim-explorer::before,.ba-head,.ba-compare,.ba-note,.pipe-head,.pipe-art,.pipe-figure,.dg-btn,.dg-thumbs{display:none!important}
 
 /* ---------- print-only sheet header ---------- */
@@ -29,14 +29,12 @@ body{font-size:10pt;line-height:1.55;padding-right:0!important}
 .js .reveal .work-media,.js .reveal .media-thumb,.js .reveal .bim-figure{clip-path:none!important;transition:none!important}
 .work-media img,.media-thumb img,.bim-figure img{transform:none!important;filter:none!important}
 
-/* ---------- hero as a title block ---------- */
+/* ---------- hero as a title block (v3.2 B안: photo wordmark hero) ---------- */
 .hero{display:block!important;min-height:0!important;padding:0 0 12pt!important;color:#111!important;overflow:visible!important;background:#fff!important}
+.hero-inner{display:block!important;padding:0!important;max-width:none!important}
 .hero-content{margin:0!important;padding:0!important;max-width:none!important}
-.hero-eyebrow{color:#333!important;font-size:8pt}
-.hero-eyebrow::before{background:#1F4E79}
-.hero-title{margin-top:6pt!important;font-size:23pt!important;line-height:1.15!important;color:#111!important;text-shadow:none!important}
-.hero-sub{margin-top:8pt!important;max-width:none!important;font-size:10pt;color:#333!important}
-.hw-accent{color:#1F4E79!important}
+.hero-wordmark{font-size:23pt!important;line-height:1.1!important;letter-spacing:-.01em!important;color:#111!important;text-shadow:none!important}
+.hero-discipline{margin-top:5pt!important;font-size:10pt!important;color:#333!important;text-shadow:none!important;letter-spacing:.06em!important}
 
 /* ---------- generic ---------- */
 .section{padding:14pt 0!important}
@@ -231,8 +229,7 @@ img{max-width:100%}
 /* ==========================================================================
    v3.1 — RAIL-LED HERO & HIERARCHY PRINT ADDITIONS
    ========================================================================== */
-.hero-bg,.hero-art,.hero-pipe,.hero-rail .hero-shade{display:none!important}
-.hero-rail{background:#fff!important}
+.hero-photo{background:#fff!important}
 .rail-head .mono-tag{margin-bottom:6pt}
 .rail .about-lead > p:not(.lead){color:#333!important}
 .rail .principal{background:#fff!important;border:1px solid #bbb!important}
