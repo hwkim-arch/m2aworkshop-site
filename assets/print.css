@@ -1,0 +1,264 @@
+/* ==========================================================================
+   M2A WORKSHOP ARCHITECTS — print.css (v2)
+   Portfolio summary sheet · loaded with media="print"
+   Turns the site into a clean A4 brochure: white paper, no interactive chrome.
+   ========================================================================== */
+
+@page{size:A4;margin:12mm 11mm}
+
+html,body{background:#fff!important;color:#111!important}
+body{font-size:10pt;line-height:1.55;padding-right:0!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- interactive chrome — not printed ---------- */
+.site-header,.progress,.mnav,.drawer-root,.modal-root,.toast,.qj-root,.skip-link,
+.kbd-btn,.view-toggle,.works-index,.ix-float,.footer-actions,.ba,.filter-pills,
+.works-toolbar,.contact-actions,.copy-btn,.work-arrow,.work-cta,.media-play,
+.hero-media,.hero-shade,.hero-top,.hero-bottom,.hero-cta,.grid-guides,.sec-scale,
+.section::before,.bim-explorer::before,.ba-head,.ba-compare,.ba-note,.pipe-head,.pipe-art,.pipe-figure,.dg-btn,.dg-thumbs{display:none!important}
+
+/* ---------- print-only sheet header ---------- */
+.print-head{display:flex!important;justify-content:space-between;align-items:flex-end;gap:10pt;padding:0 0 6pt;margin:0 0 10pt;border-bottom:2px solid #111;color:#333;font-size:8pt}
+.print-head strong{display:block;font-size:15pt;letter-spacing:-.02em;color:#111;line-height:1.1;font-family:'Pretendard Variable',Pretendard,'Inter',sans-serif}
+.print-head span{display:block}
+.print-head-meta{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:7.5pt;line-height:1.6}
+
+/* ---------- reveals & clip-path off ---------- */
+.js .reveal{opacity:1!important;transform:none!important}
+.js .hero-anim{opacity:1!important;transform:none!important;animation:none!important}
+.js .reveal .work-media,.js .reveal .media-thumb,.js .reveal .bim-figure{clip-path:none!important;transition:none!important}
+.work-media img,.media-thumb img,.bim-figure img{transform:none!important;filter:none!important}
+
+/* ---------- hero as a title block ---------- */
+.hero{display:block!important;min-height:0!important;padding:0 0 12pt!important;color:#111!important;overflow:visible!important;background:#fff!important}
+.hero-content{margin:0!important;padding:0!important;max-width:none!important}
+.hero-eyebrow{color:#333!important;font-size:8pt}
+.hero-eyebrow::before{background:#1F4E79}
+.hero-title{margin-top:6pt!important;font-size:23pt!important;line-height:1.15!important;color:#111!important;text-shadow:none!important}
+.hero-sub{margin-top:8pt!important;max-width:none!important;font-size:10pt;color:#333!important}
+.hw-accent{color:#1F4E79!important}
+
+/* ---------- generic ---------- */
+.section{padding:14pt 0!important}
+.container{max-width:none!important;padding:0!important}
+.sec-head{margin-bottom:12pt!important;padding-bottom:6pt!important;border-bottom:1px solid #999!important;color:#333!important;font-size:8pt!important;break-after:avoid}
+.sec-num{color:#1F4E79!important}
+.sec-label{color:#111!important}
+.sec-sign{color:#555!important}
+.display{font-size:16pt!important;color:#111!important;line-height:1.2!important}
+.lead{font-size:10.5pt!important;color:#222!important;line-height:1.6!important}
+.mono-tag{color:#1F4E79!important;font-size:7.5pt!important}
+h2,h3,h4{break-after:avoid}
+img{max-width:100%}
+
+/* ---------- about ---------- */
+.about-grid{gap:14pt}
+.about-lead .lead{margin-top:8pt}
+.about-lead > p:not(.lead){margin-top:6pt;font-size:9pt;color:#333!important;max-width:none}
+.principal{background:#fff!important;border:1px solid #bbb!important;padding:10pt!important;break-inside:avoid}
+.principal h3{font-size:15pt;color:#111}
+.principal-role{color:#333;font-size:8.5pt}
+.cred-list{border-top-color:#bbb}
+.cred-list li{color:#222!important;border-bottom-color:#ddd!important;padding:6pt 0;font-size:8.5pt}
+.cred-i{color:#1F4E79}
+.stats{margin-top:14pt!important;border-top:1px solid #111}
+.stat{padding:9pt 9pt 0!important}
+.stat-num{font-size:21pt!important;color:#111!important}
+.stat-num em{color:#1F4E79!important}
+.stat-label{color:#222!important;font-size:9pt;margin-top:5pt}
+.stat-sub{color:#555!important;font-size:7pt}
+.expertise{margin-top:12pt!important;gap:10pt!important;break-inside:avoid;page-break-inside:avoid}
+.exp{border-top-color:#bbb;padding-top:6pt;break-inside:avoid}
+.exp-idx{font-size:7.5pt}
+.exp h4{font-size:9.5pt;color:#111;margin-top:4pt}
+.exp p{font-size:8.5pt;color:#333!important}
+
+/* ---------- works ---------- */
+.works-head{margin-bottom:8pt!important;gap:12pt}
+.works-intro{font-size:9pt;color:#333!important;padding-bottom:0!important}
+.works-grid,.works-grid[hidden]{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:14pt!important;row-gap:12pt!important}
+.works-grid .work-card,.works-grid[data-filter] .work-card{grid-column:auto!important;break-inside:avoid;page-break-inside:avoid}
+.work-card.is-hidden{display:block!important}
+.work-media,.w-7 .work-media{aspect-ratio:16/10!important;outline:1px solid #ccc!important;outline-offset:-1px}
+.work-body{padding-top:5pt!important}
+.work-title,.w-4 .work-title{font-size:10.5pt!important;color:#111!important}
+.work-meta{margin-top:2pt!important;font-size:7pt!important;color:#1F4E79!important}
+.work-desc{margin-top:3pt!important;font-size:8pt!important;color:#333!important;max-width:none!important;line-height:1.5}
+.work-idx{font-size:7pt!important;padding:2pt 4pt!important;top:5pt;left:5pt}
+.work-chip{font-size:6.5pt!important;padding:2pt 4pt!important;bottom:5pt}
+.work-chip-cat{left:5pt}
+.work-chip-cap{right:5pt}
+
+/* ---------- public record ---------- */
+.record{margin-top:14pt!important;padding:11pt!important;background:#fff!important;border:1px solid #bbb!important;gap:14pt!important;break-inside:avoid}
+.record-big span{font-size:42pt!important;color:#111!important}
+.record-big em,.record-label{color:#111!important}
+.record-sub{color:#444!important;font-size:8pt}
+.record-tabs{margin-bottom:10pt!important;gap:16pt}
+.record-tab{color:#444!important;padding-bottom:5pt!important;font-size:9pt}
+.record-tab.is-active{color:#111!important;border-bottom-color:#111!important}
+.record-bar{height:12pt!important;margin-bottom:10pt!important}
+.leg{padding:5pt 0!important}
+.leg-name{color:#222!important;font-size:8.5pt}
+.leg-count{color:#111!important;font-size:8.5pt}
+.leg-pct{color:#555!important;font-size:8pt}
+.record-source,.record-foot{color:#555!important;font-size:7pt!important;margin-top:8pt!important;padding-top:5pt!important}
+.record-source{border-top:0}
+
+/* ---------- AI × BIM (dark → paper) ---------- */
+.section-dark{background:#fff!important;background-image:none!important;color:#111!important;padding:14pt 0!important;break-before:page;page-break-before:always}
+.section-dark .sec-head{border-bottom-color:#999!important;color:#333!important}
+.section-dark .sec-num{color:#1F4E79!important}
+.section-dark .sec-label{color:#111!important}
+.section-dark .sec-sign{color:#555!important}
+.section-dark .display{color:#111!important}
+.bim-head{margin-bottom:10pt!important;gap:12pt}
+.bim-em{color:#1F4E79!important}
+.bim-intro{font-size:9pt!important;color:#333!important;padding-bottom:0!important}
+.bim-explorer{display:flex!important;flex-direction:column!important;gap:8pt!important;break-inside:avoid;page-break-inside:avoid}
+.bim-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;border-top:1px solid #bbb!important}
+.bim-tab{color:#444!important;background:none!important;border-bottom:1px solid #ddd!important;padding:5pt 4pt!important;gap:5pt!important;align-items:center;break-inside:avoid}
+.bim-tab.is-active{color:#111!important;background:#F1EFEA!important}
+.bim-tab::before{background:#1F4E79!important}
+.bim-tab-num{color:#1F4E79!important;opacity:1!important;font-size:8pt}
+.bim-tab-body strong{font-size:8.5pt!important;line-height:1.25!important}
+.bim-tab-body small{color:#555!important;font-size:5.8pt!important}
+.bim-tab-arrow{display:none!important}
+.bim-hint{display:none!important}
+.bim-panel{background:#fff!important;border:1px solid #bbb!important;break-inside:avoid}
+.bim-figure{aspect-ratio:16/7!important}
+.bim-fig-tag{background:#fff!important;border-color:#bbb!important;color:#222!important}
+.bim-fig-tag b{color:#1F4E79!important}
+.bim-figure figcaption{background:#fff!important;color:#444!important}
+.bim-detail{padding:10pt!important;opacity:1!important;transform:none!important}
+.bd-title{font-size:13pt!important;color:#111!important}
+.bd-desc{font-size:9pt!important;color:#222!important;max-width:none!important}
+.bd-metric{border-left-color:#bbb!important}
+.bd-metric .mono-tag{color:#1F4E79!important}
+.bd-metric strong{color:#111!important;font-size:11pt!important}
+.bd-metric small{color:#444!important;font-size:8pt!important}
+.bd-deliver{margin-top:10pt!important;padding-top:8pt!important;border-top-color:#ccc!important}
+.bd-deliver > .mono-tag{color:#555!important}
+.bd-deliver li{background:#fff!important;border-color:#ccc!important;color:#222!important;font-size:8.5pt!important;padding:5pt 6pt!important}
+.bd-deliver li::before{color:#1F4E79!important}
+.bim-foot{margin-top:10pt!important;padding-top:6pt!important;border-top-color:#bbb!important;break-inside:avoid}
+.bim-note{color:#333!important;font-size:8.5pt!important}
+.bim-chips li{color:#333!important;border-color:#aaa!important;font-size:6.5pt!important;padding:3pt 6pt!important}
+
+/* ---------- media ---------- */
+.media-grid{gap:12pt!important;break-inside:avoid}
+.media-feature{background:#fff!important;border:1px solid #bbb!important;transform:none!important;box-shadow:none!important}
+.media-body{padding:8pt!important}
+.media-meta{color:#1F4E79!important;font-size:7.5pt}
+.media-title{font-size:12pt!important;color:#111;margin-top:4pt}
+.media-desc{font-size:8.5pt!important;color:#333!important}
+.media-link{color:#111!important;font-size:7.5pt!important;padding-top:6pt!important}
+.media-slot{border-color:#bbb!important;padding:8pt!important}
+.media-slot h4{font-size:9.5pt;color:#111}
+.media-slot p{color:#444!important;font-size:8pt}
+.soon-badge{color:#555!important;font-size:6.5pt}
+.media-slot-note,.media-credit{color:#555!important;font-size:7.5pt}
+.media-invite{padding-top:10pt!important;border-top-color:#ccc!important}
+.media-invite p{color:#333!important;font-size:8.5pt}
+.media-invite-link{color:#111!important;font-size:9pt}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:10pt!important;break-inside:avoid;page-break-inside:avoid}
+.contact-grid{gap:14pt!important}
+.contact-lead .lead{color:#222!important;margin-top:6pt!important}
+.contact-info{border-top:1px solid #111!important}
+.info-row{padding:5pt 0!important;border-bottom:1px solid #ddd!important}
+.info-label{color:#555!important;font-size:7pt}
+.info-link,.info-text{color:#111!important;font-size:9.5pt!important}
+
+/* ---------- footer ---------- */
+.site-footer{background:#fff!important;color:#333!important;padding:10pt 0 0!important;border-top:1px solid #111;break-inside:avoid}
+.footer-top{gap:8pt!important}
+.footer-brand{color:#111!important;font-size:14pt!important}
+.footer-nav{font-size:8pt;gap:12pt}
+.footer-nav a{color:#333!important}
+.footer-top-link{display:none!important}
+.footer-rule{background:#ccc!important;margin:8pt 0 6pt!important}
+.footer-bottom{color:#555!important;font-size:7.5pt!important;gap:4pt 14pt!important}
+.footer-copy{color:#333!important}
+.footer-coord{color:#555!important}
+
+/* ==========================================================================
+   v3 — REAL-ASSET EDITION PRINT ADDITIONS
+   ========================================================================== */
+.pipe{margin:0 0 8pt!important;break-inside:avoid}
+.pipe-rail{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;border-top:1px solid #bbb!important;border-left:1px solid #bbb!important}
+.pipe-step{display:flex!important;align-items:center!important;gap:4pt!important;padding:4pt 5pt!important;border:none!important;border-right:1px solid #ccc!important;border-bottom:1px solid #ccc!important;color:#333!important;background:none!important;break-inside:avoid;text-align:left}
+.pipe-step.is-active{background:#F1EFEA!important;color:#111!important}
+.pipe-step::after{display:none!important}
+.ps-num{width:15pt!important;height:15pt!important;flex-shrink:0;border:1px solid #1F4E79!important;color:#1F4E79!important;font-size:6.5pt!important}
+.pipe-step.is-active .ps-num{background:#1F4E79!important;color:#fff!important}
+.ps-body strong{font-size:7pt!important;line-height:1.2!important;color:#111!important}
+.ps-body small{display:none!important}
+.ps-arrow{display:none!important}
+.pipe-panel{display:block!important;border:1px solid #bbb!important;background:#fff!important;break-inside:avoid;opacity:1!important}
+.pipe-detail{padding:8pt!important;opacity:1!important;transform:none!important}
+.pd-title{color:#111!important;font-size:12pt!important;margin-top:3pt!important}
+.pd-desc{color:#222!important;font-size:8.5pt!important;max-width:none!important}
+.pd-top{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:10pt!important}
+.pd-metric{border-left:1px solid #bbb!important;padding-left:8pt!important}
+.pd-metric .mono-tag{color:#1F4E79!important}
+.pd-metric strong{color:#111!important;font-size:9.5pt!important}
+.pd-deliver{margin-top:8pt!important;padding-top:6pt!important;border-top:1px solid #ccc!important}
+.pd-deliver > .mono-tag{color:#555!important}
+.pd-deliver ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4pt!important}
+.pd-deliver li{background:#fff!important;border:1px solid #ccc!important;color:#222!important;font-size:7.5pt!important;padding:4pt 5pt!important}
+.pd-deliver li::before{color:#1F4E79!important}
+.pipe-set{margin-top:8pt!important;break-inside:avoid}
+.pipe-set .mono-tag{color:#1F4E79!important}
+.pipe-set-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5pt!important;margin-top:5pt!important}
+.pipe-set-list li{border:1px solid #ccc!important;padding:5pt!important;background:#fff!important}
+.pipe-set-list strong{color:#111!important;font-size:8pt!important;margin-top:3pt!important}
+.pipe-set-list p{color:#333!important;font-size:6.5pt!important;margin-top:3pt!important}
+.pset-k{color:#1F4E79!important}
+
+.record-list{margin-top:12pt!important;padding-top:6pt!important;border-top:1px solid #bbb!important;break-inside:avoid}
+.record-list .mono-tag{color:#1F4E79!important}
+.lect-list{margin-top:4pt!important;border-top-color:#bbb!important}
+.lect-list li{grid-template-columns:70pt minmax(0,1fr)!important;padding:4pt 0!important;border-bottom:1px solid #ddd!important}
+.lect-year{color:#1F4E79!important;font-size:7pt!important}
+.lect-title{color:#222!important;font-size:8pt!important}
+
+/* works grid: 14 cards, 2 columns, fallback svg covers print too */
+.works-grid .work-card .work-chip-cap{font-size:6pt!important}
+.work-media img{max-height:none!important}
+
+/* ==========================================================================
+   v3.1 — RAIL-LED HERO & HIERARCHY PRINT ADDITIONS
+   ========================================================================== */
+.hero-bg,.hero-art,.hero-pipe,.hero-rail .hero-shade{display:none!important}
+.hero-rail{background:#fff!important}
+.rail-head .mono-tag{margin-bottom:6pt}
+.rail .about-lead > p:not(.lead){color:#333!important}
+.rail .principal{background:#fff!important;border:1px solid #bbb!important}
+.rail .principal h3{color:#111!important}
+.rail .principal-role,.rail .cred-list li{color:#222!important}
+.rail .cred-list{border-top-color:#bbb!important}
+.rail .cred-list li{border-bottom-color:#ddd!important}
+.rail .stats{border-top-color:#111!important}
+.rail .stat{border-left-color:#ccc!important}
+.rail .stat-num{color:#111!important}
+.rail .stat-num em{color:#1F4E79!important}
+.rail .stat-label{color:#222!important}
+.rail .stat-sub{color:#555!important}
+.rail-record{margin-top:10pt!important}
+.rail-record-head{padding-top:6pt!important;border-top:1px solid #999!important;margin-bottom:6pt!important}
+.rail-record-note{color:#333!important;font-size:8pt!important;text-align:left!important}
+.works-grid.rail-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;break-inside:avoid;page-break-inside:avoid}
+.works-grid.rail-grid .work-card{grid-column:auto!important}
+.rail-grid .work-card .work-title{color:#111!important}
+.rail-grid .work-card .work-desc{color:#333!important}
+.rail-grid .work-media{background:transparent!important}
+.pipe-block{margin-top:10pt!important;padding-top:6pt!important;border-top:1px solid #999!important}
+.works-head-txt .mono-tag{margin-bottom:4pt!important}
+
+/* v3.1 — pagination polish */
+.section-dark.rail{break-before:auto!important;page-break-before:auto!important}
+#works{break-before:page!important;page-break-before:always!important}
+.rail-record-head{break-after:avoid;page-break-after:avoid}
+.pipe-block .bim-head{break-after:avoid;page-break-after:avoid}
